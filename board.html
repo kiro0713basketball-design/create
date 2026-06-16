@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  /* ===== A3 Landscape : 420mm x 297mm ===== */
+  @page { size: 420mm 297mm; margin: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --navy:#0f2350;        /* 香山組 コーポレートネイビー */
+    --navy2:#1c3a73;
+    --navy-soft:#eef1f8;
+    --gold:#b8924a;        /* 高級感アクセント（金）*/
+    --gold-light:#d8b877;
+    --ink:#1a1f2b;
+    --sub:#55607a;
+    --line:#d3d9e6;
+    --paper:#f4f6fa;
+    --white:#ffffff;
+    --accent:#c8102e;      /* 注記の差し色（最小限）*/
+  }
+  html,body{ width:420mm; height:297mm; font-family:"IPAGothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
+  body{ padding:9mm 10mm 8mm 10mm; display:flex; flex-direction:column; }
+
+  /* ===== ヘッダー ===== */
+  .header{ display:flex; align-items:stretch; border-bottom:2.4mm solid var(--navy); padding-bottom:3mm; margin-bottom:4mm; }
+  .header .brandbar{ width:3mm; background:linear-gradient(180deg,var(--gold-light),var(--gold)); margin-right:5mm; border-radius:1mm; }
+  .header .ttl{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .header .ttl .company{ font-size:5.2mm; letter-spacing:.5mm; color:var(--navy); font-weight:bold; }
+  .header .ttl .work{ font-size:9.2mm; font-weight:bold; color:var(--ink); line-height:1.15; margin-top:1mm; }
+  .header .ttl .work .q{ color:var(--gold); }
+  .header .ttl .sub{ font-size:3.6mm; color:var(--sub); margin-top:1.6mm; letter-spacing:.4mm; }
+  .header .client{ display:flex; flex-direction:column; align-items:flex-end; justify-content:center; text-align:right; padding-left:6mm; border-left:.4mm solid var(--line); }
+  .header .client .gov{ font-size:3.4mm; color:var(--sub); }
+  .header .client .office{ font-size:5.6mm; font-weight:bold; color:var(--navy); margin-top:1mm; letter-spacing:.4mm; }
+  .header .client .logo{ margin-top:2mm; font-size:7mm; font-weight:bold; color:var(--navy); letter-spacing:1mm; }
+  .header .client .logo span{ color:var(--gold); }
+
+  /* ===== レイアウト本体 ===== */
+  .main{ flex:1; display:grid; grid-template-columns: 104mm 1fr; grid-template-rows: 120mm 1fr; gap:4mm; min-height:0; }
+
+  /* セクション共通 */
+  .panel{ background:var(--white); border:.4mm solid var(--line); border-radius:2mm; box-shadow:0 1mm 2.5mm rgba(15,35,80,.06); overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+  .panel-head{ background:var(--navy); color:var(--white); display:flex; align-items:center; padding:2.2mm 4mm; }
+  .panel-head .no{ width:7mm; height:7mm; min-width:7mm; border:.5mm solid var(--gold-light); color:var(--gold-light); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:3.8mm; font-weight:bold; margin-right:3mm; }
+  .panel-head .lbl{ font-size:4.6mm; font-weight:bold; letter-spacing:1.2mm; }
+  .panel-head .lbl small{ font-size:2.6mm; font-weight:normal; letter-spacing:.6mm; color:var(--gold-light); margin-left:2mm; }
+
+  /* ===== 1. 工事概要（左・縦長） ===== */
+  .overview{ grid-row:1 / span 2; }
+  .ov-body{ flex:1; display:flex; flex-direction:column; padding:3.5mm 4mm; }
+  .ov-row{ display:grid; grid-template-columns:24mm 1fr; border-bottom:.35mm dotted var(--line); padding:2.5mm 0; align-items:baseline; }
+  .ov-row .k{ font-size:3.3mm; color:var(--navy); font-weight:bold; letter-spacing:.4mm; position:relative; padding-left:5mm; }
+  .ov-row .k::before{ content:attr(data-no); position:absolute; left:0; top:.1mm; width:3.6mm; height:3.6mm; background:var(--navy); color:#fff; border-radius:.6mm; font-size:2.4mm; display:flex; align-items:center; justify-content:center; }
+  .ov-row .v{ font-size:3.5mm; color:var(--ink); line-height:1.4; }
+  .ov-row .v .em{ font-weight:bold; }
+  .ov-row .v .price{ font-size:4.6mm; font-weight:bold; color:var(--navy); }
+  .ov-row .v .tax{ font-size:2.8mm; color:var(--sub); }
+
+  /* 工事内容ブロック */
+  .ov-content{ margin-top:1.5mm; flex:1; }
+  .ov-content .ttl{ font-size:3.3mm; color:var(--navy); font-weight:bold; padding-left:5mm; position:relative; margin-bottom:1.5mm; }
+  .ov-content .ttl::before{ content:"8"; position:absolute; left:0; top:0; width:3.6mm; height:3.6mm; background:var(--navy); color:#fff; border-radius:.6mm; font-size:2.4mm; display:flex; align-items:center; justify-content:center; }
+  .cat{ margin-bottom:2mm; }
+  .cat .cat-h{ display:inline-block; background:var(--navy-soft); color:var(--navy); font-size:3.1mm; font-weight:bold; padding:.8mm 2.5mm; border-left:1mm solid var(--gold); border-radius:.5mm; margin-bottom:1.2mm; }
+  .cat .items{ display:grid; grid-template-columns:1fr 1fr; gap:.6mm 3mm; padding-left:1mm; }
+  .cat .items.single{ grid-template-columns:1fr; }
+  .cat .items .it{ font-size:3mm; color:var(--ink); display:flex; justify-content:space-between; border-bottom:.3mm dotted var(--line); padding:.5mm 0; }
+  .cat .items .it .qty{ color:var(--gold); font-weight:bold; }
+  /* 工事のポイント */
+  .ov-point{ margin-top:auto; background:linear-gradient(135deg,var(--navy),var(--navy2)); border-radius:1.5mm; padding:3mm 3.5mm; color:#fff; }
+  .ov-point-h{ font-size:3.2mm; font-weight:bold; color:var(--gold-light); letter-spacing:.6mm; margin-bottom:1.5mm; position:relative; padding-left:4mm; }
+  .ov-point-h::before{ content:""; position:absolute; left:0; top:.4mm; width:2mm; height:2.8mm; background:var(--gold); border-radius:.4mm; }
+  .ov-point-b{ font-size:3.2mm; line-height:1.55; }
+  .ov-point-b .hl{ color:var(--gold-light); font-weight:bold; }
+
+  /* ===== 2. 工事位置図（右上） ===== */
+  .right-top{ display:grid; grid-template-columns: 1.55fr 1fr; gap:4mm; }
+  .loc .loc-body{ flex:1; display:flex; flex-direction:column; padding:2.5mm; min-height:0; }
+  .loc .map{ flex:1; position:relative; border-radius:1.5mm; overflow:hidden; background:linear-gradient(135deg,#cdd8e6,#aab9cf); min-height:0; }
+  .loc .map .river{ position:absolute; inset:0; background:
+      linear-gradient(115deg, transparent 38%, #6f93b8 38%, #87a7c6 52%, transparent 52%); }
+  .loc .map .grid{ position:absolute; inset:0; background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px); background-size:9mm 9mm; }
+  .loc .map .pin{ position:absolute; background:var(--accent); color:#fff; font-size:2.7mm; font-weight:bold; padding:.8mm 2mm; border-radius:1mm; box-shadow:0 1mm 2mm rgba(0,0,0,.3); }
+  .loc .map .pin::after{ content:""; position:absolute; bottom:-1.6mm; left:50%; transform:translateX(-50%); border:.9mm solid transparent; border-top-color:var(--accent); }
+  .loc .map .pin.blue{ background:var(--navy2); }
+  .loc .map .pin.blue::after{ border-top-color:var(--navy2); }
+  .loc .map .rl{ position:absolute; color:#fff; font-size:3.4mm; font-weight:bold; text-shadow:0 0 2mm #00000088; transform:rotate(28deg); }
+  .loc .photoset{ display:flex; gap:2mm; margin-top:2.5mm; height:24mm; }
+  .loc .ba{ flex:1; display:flex; gap:1.5mm; align-items:center; background:var(--navy-soft); border-radius:1.5mm; padding:1.5mm; }
+  .ph{ flex:1; height:100%; border-radius:1mm; background:#c4ccda; position:relative; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+  .ph .cap{ position:absolute; top:0; left:0; font-size:2.4mm; color:#fff; background:var(--navy); padding:.4mm 1.6mm; border-bottom-right-radius:1mm; font-weight:bold; }
+  .ph.before{ background:repeating-linear-gradient(45deg,#b7b0a4,#b7b0a4 3mm,#aaa394 3mm,#aaa394 6mm); }
+  .ph.after{ background:repeating-linear-gradient(45deg,#9fb4c4,#9fb4c4 3mm,#90a8bb 3mm,#90a8bb 6mm); }
+  .arrow{ font-size:5mm; color:var(--gold); font-weight:bold; }
+
+  /* ===== 3. 設計図書（右上・右） ===== */
+  .design .dz{ flex:1; margin:2.5mm; border-radius:1.5mm; background:#fbfbf7; border:.35mm solid var(--line); position:relative; overflow:hidden; min-height:0; }
+  .design .dz .draw{ position:absolute; inset:0; background-image:
+     linear-gradient(#0f235012 1px,transparent 1px),
+     linear-gradient(90deg,#0f235012 1px,transparent 1px); background-size:6mm 6mm; }
+  .design .dz svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .design .dz .tag{ position:absolute; bottom:1.5mm; right:2mm; font-size:2.6mm; color:var(--navy); background:#fff; padding:.6mm 2mm; border:.3mm solid var(--line); border-radius:1mm; }
+  .design .dz .ttl2{ position:absolute; top:1.5mm; left:2mm; font-size:2.8mm; font-weight:bold; color:var(--navy); }
+
+  /* ===== 4. 現場の取り組み（右下） ===== */
+  .efforts{ }
+  .ef-body{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; padding:3mm; min-height:0; }
+  .card{ border:.4mm solid var(--line); border-radius:1.5mm; overflow:hidden; display:flex; flex-direction:column; background:var(--white); }
+  .card .ch{ background:linear-gradient(90deg,var(--navy),var(--navy2)); color:#fff; padding:2mm 2.5mm; display:flex; align-items:center; gap:2mm; }
+  .card .ch .ico{ width:6.5mm; height:6.5mm; min-width:6.5mm; border-radius:1mm; background:var(--gold); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:3.6mm; font-weight:bold; }
+  .card .ch .ct{ font-size:3.3mm; font-weight:bold; line-height:1.2; }
+  .card .cb{ padding:2.5mm; flex:1; display:flex; flex-direction:column; }
+  .card .cb .desc{ font-size:3mm; color:var(--ink); line-height:1.6; }
+  .card .cb .bullets{ list-style:none; margin:2mm 0 0 0; padding:0; }
+  .card .cb .bullets li{ font-size:2.8mm; color:var(--ink); padding:1mm 0 1mm 5mm; position:relative; border-bottom:.3mm dotted var(--line); }
+  .card .cb .bullets li::before{ content:""; position:absolute; left:.8mm; top:2.2mm; width:2.2mm; height:2.2mm; background:var(--gold); border-radius:.4mm; }
+  .card .cb .kpi{ margin-top:auto; background:var(--navy-soft); border-radius:1.5mm; padding:2.2mm; display:flex; flex-direction:column; gap:1.5mm; }
+  .card .cb .kpi-h{ font-size:2.7mm; font-weight:bold; color:var(--navy); letter-spacing:.4mm; padding-bottom:1mm; border-bottom:.3mm solid #c8d0e0; }
+  .card .cb .kpi .row{ display:flex; align-items:baseline; justify-content:space-between; }
+  .card .cb .kpi .row .lab{ font-size:2.7mm; color:var(--sub); }
+  .card .cb .kpi .row .num{ font-size:5.6mm; font-weight:bold; color:var(--accent); line-height:1; }
+  .card .cb .kpi .row .num .u{ font-size:2.8mm; color:var(--sub); }
+  .card .cb .kpi .note{ font-size:2.5mm; color:var(--sub); text-align:right; }
+  .card .cb .pic{ flex:1; min-height:20mm; border-radius:1mm; margin-bottom:2.5mm; background:repeating-linear-gradient(45deg,#dfe4ee,#dfe4ee 3mm,#d4dae6 3mm,#d4dae6 6mm); position:relative; }
+  .card .cb .pic .cap{ position:absolute; top:0; left:0; font-size:2.3mm; color:#fff; background:var(--navy); padding:.3mm 1.5mm; border-bottom-right-radius:1mm; }
+
+  /* ===== フッター ===== */
+  .footer{ margin-top:4mm; display:flex; align-items:center; justify-content:space-between; border-top:.6mm solid var(--navy); padding-top:2mm; }
+  .footer .left{ display:flex; align-items:center; gap:3mm; }
+  .footer .badge{ background:var(--navy); color:#fff; font-size:3mm; font-weight:bold; padding:1mm 3mm; border-radius:1mm; letter-spacing:.6mm; }
+  .footer .badge .g{ color:var(--gold-light); }
+  .footer .copy{ font-size:2.8mm; color:var(--sub); }
+  .footer .page{ font-size:3mm; color:var(--navy); font-weight:bold; }
+</style>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <div class="header">
+    <div class="brandbar"></div>
+    <div class="ttl">
+      <div class="company">株式会社 香山組</div>
+      <div class="work"><span class="q">『</span>加古川上滝野地区上流築堤工事<span class="q">』</span> 工事概要</div>
+      <div class="sub">河川堤防の機能向上と治水安全度の確保 ―― 築堤・護岸整備および道路改良</div>
+    </div>
+    <div class="client">
+      <div class="gov">国土交通省 近畿地方整備局</div>
+      <div class="office">姫路河川国道事務所</div>
+      <div class="logo">KAYAMA<span>.</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 本体 ===== -->
+  <div class="main">
+
+    <!-- 1. 工事概要 -->
+    <div class="panel overview">
+      <div class="panel-head"><div class="no">1</div><div class="lbl">工事概要<small>OUTLINE</small></div></div>
+      <div class="ov-body">
+        <div class="ov-row"><div class="k" data-no="1">工事名</div><div class="v"><span class="em">加古川上滝野地区上流築堤工事</span></div></div>
+        <div class="ov-row"><div class="k" data-no="2">工事場所</div><div class="v">兵庫県加東市上滝野地先</div></div>
+        <div class="ov-row"><div class="k" data-no="3">工　期</div><div class="v">令和6年11月8日 〜 令和7年3月28日</div></div>
+        <div class="ov-row"><div class="k" data-no="4">請負金額</div><div class="v"><span class="price">¥185,460,000</span><span class="tax">（内 消費税 ¥16,860,000）</span></div></div>
+        <div class="ov-row"><div class="k" data-no="5">発注者</div><div class="v">国土交通省 近畿地方整備局<br>姫路河川国道事務所</div></div>
+        <div class="ov-row"><div class="k" data-no="6">施工者</div><div class="v">株式会社 香山組</div></div>
+        <div class="ov-row"><div class="k" data-no="7">配置技術者</div><div class="v">現場代理人／監理技術者　<span class="em">上田 勝利</span></div></div>
+
+        <div class="ov-content">
+          <div class="ttl">工事内容</div>
+          <div class="cat">
+            <div class="cat-h">築堤・護岸</div>
+            <div class="items">
+              <div class="it"><span>河川土工</span><span class="qty">1式</span></div>
+              <div class="it"><span>水路工</span><span class="qty">1式</span></div>
+              <div class="it"><span>法覆護岸工</span><span class="qty">1式</span></div>
+              <div class="it"><span>構造物撤去工</span><span class="qty">1式</span></div>
+              <div class="it"><span>付帯道路工</span><span class="qty">1式</span></div>
+              <div class="it"><span>仮設工</span><span class="qty">1式</span></div>
+              <div class="it"><span>光ケーブル配管工</span><span class="qty">1式</span></div>
+            </div>
+          </div>
+          <div class="cat">
+            <div class="cat-h">道路改良</div>
+            <div class="items single">
+              <div class="it"><span>排水構造物工</span><span class="qty">1式</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ov-point">
+          <div class="ov-point-h">本工事のポイント</div>
+          <div class="ov-point-b">加古川の堤防を築造・補強し、護岸を整備することで<span class="hl">治水安全度を向上</span>させる工事です。併せて付帯道路の排水を改良し、<span class="hl">地域の安全・安心</span>を確保します。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右上：位置図 + 設計図書 -->
+    <div class="right-top">
+
+      <!-- 2. 工事位置図 -->
+      <div class="panel loc">
+        <div class="panel-head"><div class="no">2</div><div class="lbl">工事位置図<small>LOCATION</small></div></div>
+        <div class="loc-body">
+          <div class="map">
+            <div class="river"></div>
+            <div class="grid"></div>
+            <div class="rl" style="top:60%; left:22%;">加古川</div>
+            <div class="pin blue" style="top:14%; right:14%;">施工箇所</div>
+            <div class="pin" style="top:40%; left:30%;">施工箇所</div>
+            <div class="rl" style="top:78%; left:60%; font-size:2.8mm; transform:rotate(0);">滝見橋</div>
+          </div>
+          <div class="photoset">
+            <div class="ba">
+              <div class="ph before"><div class="cap">着工前</div></div>
+              <div class="arrow">▶</div>
+              <div class="ph after"><div class="cap">完成</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 設計図書 -->
+      <div class="panel design">
+        <div class="panel-head"><div class="no">3</div><div class="lbl">設計図書<small>DRAWINGS</small></div></div>
+        <div class="dz">
+          <div class="draw"></div>
+          <div class="ttl2">標準断面図</div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="3,78 22,78 50,40 78,40 97,30" fill="none" stroke="#0f2350" stroke-width="0.7"/>
+            <polyline points="3,86 22,86 52,46 78,46 97,36" fill="none" stroke="#0f2350" stroke-width="0.5"/>
+            <polygon points="22,78 50,40 52,46 22,86" fill="#1c3a7322"/>
+            <line x1="50" y1="40" x2="50" y2="92" stroke="#c8102e" stroke-width="0.4" stroke-dasharray="1.5,1"/>
+            <line x1="3" y1="92" x2="97" y2="92" stroke="#0f235055" stroke-width="0.4"/>
+            <text x="30" y="64" font-size="3" fill="#1c3a73" transform="rotate(-40 30 64)">法覆護岸</text>
+          </svg>
+          <div class="tag">平面図・標準断面図</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 現場の取り組み -->
+    <div class="panel efforts">
+      <div class="panel-head"><div class="no">4</div><div class="lbl">現場の取り組み<small>OUR INITIATIVES</small></div></div>
+      <div class="ef-body">
+
+        <div class="card">
+          <div class="ch"><div class="ico">D</div><div class="ct">オールデジタル化の取り組み</div></div>
+          <div class="cb">
+            <div class="pic"><div class="cap">タブレット端末によるKYの電子化</div></div>
+            <div class="desc">デジタルホワイトボードによる打合せ、デジタル安全掲示板、タブレット端末の貸与でKY活動を電子化。現場と事務所の情報共有を即時化しました。</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ch"><div class="ico">S</div><div class="ct">建設ディレクターによる現場支援</div></div>
+          <div class="cb">
+            <div class="desc">共有された現場データをバックオフィスから処理し、技術者を後方支援。過年度工事と比較して大幅な業務効率化を実現しました。</div>
+            <ul class="bullets">
+              <li>書類作成・写真整理を後方支援</li>
+              <li>現場とオフィスのデータを一元管理</li>
+            </ul>
+            <div class="kpi">
+              <div class="kpi-h">効率化の成果（過年度比）</div>
+              <div class="row"><div class="lab">時間外労働の削減</div><div class="num">1.0<span class="u">時間/日</span></div></div>
+              <div class="row"><div class="lab">コピー用紙 出力枚数</div><div class="num">▲62<span class="u">%</span></div></div>
+              <div class="note">4,930枚/月【過年度】→ 1,883枚/月【今年度】</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ch"><div class="ico">T</div><div class="ct">トレーラーハウスの設置</div></div>
+          <div class="cb">
+            <div class="pic"><div class="cap">防災拠点となるトレーラーハウス</div></div>
+            <div class="desc">有事の際は防災拠点にもなるトレーラーハウスを現場に設置。防災バッグやAEDを備え、近隣住民へ常時開放し地域防災に貢献しました。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <div class="footer">
+    <div class="left">
+      <div class="badge">KAYAMA <span class="g">|</span> CORPORATION</div>
+      <div class="copy">Copyright © KAYAMA CORPORATION All Rights Reserved.</div>
+    </div>
+    <div class="page">竣工検査 提出資料　1 / 1 頁</div>
+  </div>
+
+</body>
+</html>
